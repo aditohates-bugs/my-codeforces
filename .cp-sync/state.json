@@ -1,0 +1,18 @@
+{
+  "archives": {
+    "[\"codeforces\", \"https://codeforces.com\", \"havocisme\", \"all-accepted\"]": {
+      "375156377": {
+        "id": "375156377",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/2218-codeforces-round-1090-div-4/B-the-67th-6-7-integer-problem/375156377.cpp",
+        "rank": [
+          1779126053.0,
+          375156377,
+          "375156377"
+        ],
+        "submitted_at": "2026-05-18T17:40:53+00:00"
+      }
+    }
+  },
+  "version": 1
+}
