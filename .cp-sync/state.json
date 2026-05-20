@@ -44,6 +44,17 @@
           "375318722"
         ],
         "submitted_at": "2026-05-20T08:26:50+00:00"
+      },
+      "375347436": {
+        "id": "375347436",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/2210-codeforces-round-1089-div-2/A-a-simple-sequence/375347436.cpp",
+        "rank": [
+          1779280254.0,
+          375347436,
+          "375347436"
+        ],
+        "submitted_at": "2026-05-20T12:30:54+00:00"
       }
     }
   },
