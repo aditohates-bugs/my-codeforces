@@ -33,6 +33,17 @@
           "375311184"
         ],
         "submitted_at": "2026-05-20T07:21:18+00:00"
+      },
+      "375318722": {
+        "id": "375318722",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/2217-codeforces-round-1091-div-2-and-codecraft-26/A-the-equalizer/375318722.cpp",
+        "rank": [
+          1779265610.0,
+          375318722,
+          "375318722"
+        ],
+        "submitted_at": "2026-05-20T08:26:50+00:00"
       }
     }
   },
