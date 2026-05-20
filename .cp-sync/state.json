@@ -22,6 +22,17 @@
           "375192480"
         ],
         "submitted_at": "2026-05-19T05:34:42+00:00"
+      },
+      "375311184": {
+        "id": "375311184",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/2209-codeforces-round-1087-div-2/A-flip-flops/375311184.cpp",
+        "rank": [
+          1779261678.0,
+          375311184,
+          "375311184"
+        ],
+        "submitted_at": "2026-05-20T07:21:18+00:00"
       }
     }
   },
