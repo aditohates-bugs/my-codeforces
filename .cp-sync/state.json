@@ -55,6 +55,17 @@
           "375347436"
         ],
         "submitted_at": "2026-05-20T12:30:54+00:00"
+      },
+      "380145239": {
+        "id": "380145239",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/742-codeforces-round-383-div-2/A-arpa-s-hard-exam-and-mehrdad-s-naive-cheat/380145239.cpp",
+        "rank": [
+          1782408152.0,
+          380145239,
+          "380145239"
+        ],
+        "submitted_at": "2026-06-25T17:22:32+00:00"
       }
     }
   },
