@@ -66,6 +66,17 @@
           "380145239"
         ],
         "submitted_at": "2026-06-25T17:22:32+00:00"
+      },
+      "388666866": {
+        "id": "388666866",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/214-codeforces-round-131-div-2/A-system-of-equations/388666866.cpp",
+        "rank": [
+          1787913959.0,
+          388666866,
+          "388666866"
+        ],
+        "submitted_at": "2026-08-28T10:45:59+00:00"
       }
     }
   },
