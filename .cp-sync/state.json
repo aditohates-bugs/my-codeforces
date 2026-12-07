@@ -77,6 +77,17 @@
           "388666866"
         ],
         "submitted_at": "2026-08-28T10:45:59+00:00"
+      },
+      "401246955": {
+        "id": "401246955",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/1352-codeforces-round-640-div-4/A-sum-of-round-numbers/401246955.cpp",
+        "rank": [
+          1796679871.0,
+          401246955,
+          "401246955"
+        ],
+        "submitted_at": "2026-12-07T21:44:31+00:00"
       }
     }
   },
