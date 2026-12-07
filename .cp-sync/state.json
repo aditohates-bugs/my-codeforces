@@ -99,6 +99,17 @@
           "401248669"
         ],
         "submitted_at": "2026-12-07T22:39:05+00:00"
+      },
+      "401249706": {
+        "id": "401249706",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/1742-codeforces-round-827-div-4/A-sum/401249706.cpp",
+        "rank": [
+          1796686088.0,
+          401249706,
+          "401249706"
+        ],
+        "submitted_at": "2026-12-07T23:28:08+00:00"
       }
     }
   },
