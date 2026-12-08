@@ -110,6 +110,17 @@
           "401249706"
         ],
         "submitted_at": "2026-12-07T23:28:08+00:00"
+      },
+      "401250338": {
+        "id": "401250338",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/1915-codeforces-round-918-div-4/C-can-i-square/401250338.cpp",
+        "rank": [
+          1796688302.0,
+          401250338,
+          "401250338"
+        ],
+        "submitted_at": "2026-12-08T00:05:02+00:00"
       }
     }
   },
