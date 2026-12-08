@@ -121,6 +121,17 @@
           "401250338"
         ],
         "submitted_at": "2026-12-08T00:05:02+00:00"
+      },
+      "401291295": {
+        "id": "401291295",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/71-codeforces-beta-round-65-div-2/A-way-too-long-words/401291295.cpp",
+        "rank": [
+          1796725879.0,
+          401291295,
+          "401291295"
+        ],
+        "submitted_at": "2026-12-08T10:31:19+00:00"
       }
     }
   },
