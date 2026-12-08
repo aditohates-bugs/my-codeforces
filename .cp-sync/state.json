@@ -143,6 +143,17 @@
           "401339301"
         ],
         "submitted_at": "2026-12-08T16:47:09+00:00"
+      },
+      "401359638": {
+        "id": "401359638",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/1853-codeforces-round-887-div-2/A-desorting/401359638.cpp",
+        "rank": [
+          1796759870.0,
+          401359638,
+          "401359638"
+        ],
+        "submitted_at": "2026-12-08T19:57:50+00:00"
       }
     }
   },
