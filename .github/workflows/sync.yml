@@ -1,0 +1,19 @@
+name: Sync Codeforces
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ThanhNguyxnOrg/cp-sync@v1.0.1
+        with:
+          codeforces-handle: ${{ vars.CF_HANDLE }}
+          codeforces-api-key: ${{ secrets.CF_API_KEY }}
+          codeforces-api-secret: ${{ secrets.CF_API_SECRET }}
