@@ -11,9 +11,12 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+
+      - name: Install browser-impersonating HTTP client
+        run: pip install curl_cffi
 
       - name: Configure Git
         run: |
@@ -27,8 +30,9 @@ jobs:
           CF_API_SECRET: ${{ secrets.CF_API_SECRET }}
         run: |
           python3 - << 'EOF'
-          import os, time, random, string, hashlib, json, urllib.request, subprocess, base64
+          import os, time, random, string, hashlib, subprocess, base64
           from datetime import datetime, timezone
+          from curl_cffi import requests
 
           handle = os.environ["CF_HANDLE"]
           key = os.environ["CF_API_KEY"]
@@ -39,13 +43,16 @@ jobs:
           params = f"apiKey={key}&count=100&from=1&handle={handle}&includeSources=true&time={ts}"
           sig_str = f"{rand}/user.status?{params}#{secret}"
           api_sig = rand + hashlib.sha512(sig_str.encode()).hexdigest()
-          url = f"https://codeforces.com?{params}&apiSig={api_sig}"
 
-          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-          with urllib.request.urlopen(req) as resp:
-              data = json.loads(resp.read().decode())
+          base = "https://codeforces.com"
+          endpoint = "/api/user.status"
+          url = f"{base}{endpoint}?{params}&apiSig={api_sig}"
 
-          if data["status"] != "OK":
+          resp = requests.get(url, impersonate="chrome", timeout=30)
+          resp.raise_for_status()
+          data = resp.json()
+
+          if data.get("status") != "OK":
               raise RuntimeError(data)
 
           os.makedirs("submissions", exist_ok=True)
@@ -53,6 +60,7 @@ jobs:
           subs.reverse()
 
           ext_map = {"C++": "cpp", "Python": "py", "PyPy": "py", "Java": "java", "C": "c"}
+          committed = 0
 
           for s in subs:
               sub_id = s["id"]
@@ -68,7 +76,7 @@ jobs:
                   continue
 
               code = base64.b64decode(s["sourceBase64"]).decode("utf-8", errors="replace")
-              with open(fname, "w") as f:
+              with open(fname, "w", encoding="utf-8") as f:
                   f.write(code)
 
               dt = datetime.fromtimestamp(s["creationTimeSeconds"], tz=timezone.utc).isoformat()
@@ -77,6 +85,9 @@ jobs:
               env["GIT_COMMITTER_DATE"] = dt
               subprocess.run(["git", "add", fname], check=True)
               subprocess.run(["git", "commit", "-m", f"Solved {cid}{idx} - {prob.get('name', '')}"], env=env, check=True)
+              committed += 1
 
-          subprocess.run(["git", "push"], check=True)
+          print(f"Synced {committed} new submissions.")
+          if committed > 0:
+              subprocess.run(["git", "push"], check=True)
           EOF
