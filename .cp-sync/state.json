@@ -11,6 +11,17 @@
           "401884233"
         ],
         "submitted_at": "2026-12-12T14:45:07+00:00"
+      },
+      "401921724": {
+        "id": "401921724",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/1877-codeforces-round-902-div-2-based-on-compfest-15-final-round/A-goals-of-victory/401921724.cpp",
+        "rank": [
+          1797106832.0,
+          401921724,
+          "401921724"
+        ],
+        "submitted_at": "2026-12-12T20:20:32+00:00"
       }
     }
   },
