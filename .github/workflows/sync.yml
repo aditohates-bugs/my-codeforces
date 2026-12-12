@@ -3,8 +3,10 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -12,10 +14,67 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ThanhNguyxnOrg/cp-sync@v1.0.1
-        with:
-          codeforces-handle: ${{ vars.CF_HANDLE }}
-          codeforces-api-key: ${{ secrets.CF_API_KEY }}
-          codeforces-api-secret: ${{ secrets.CF_API_SECRET }}
-          commit-author-name: ${{ vars.GIT_NAME }}
-          commit-author-email: ${{ vars.GIT_EMAIL }}
+
+      - name: Configure Git
+        run: |
+          git config user.name "${{ vars.GIT_NAME }}"
+          git config user.email "${{ vars.GIT_EMAIL }}"
+
+      - name: Sync Accepted Codeforces Submissions
+        env:
+          CF_HANDLE: ${{ vars.CF_HANDLE }}
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_API_SECRET: ${{ secrets.CF_API_SECRET }}
+        run: |
+          python3 - << 'EOF'
+          import os, time, random, string, hashlib, json, urllib.request, subprocess, base64
+          from datetime import datetime, timezone
+
+          handle = os.environ["CF_HANDLE"]
+          key = os.environ["CF_API_KEY"]
+          secret = os.environ["CF_API_SECRET"]
+
+          rand = ''.join(random.choices(string.ascii_lowercase + string.digits, k=6))
+          ts = int(time.time())
+          params = f"apiKey={key}&count=100&from=1&handle={handle}&includeSources=true&time={ts}"
+          sig_str = f"{rand}/user.status?{params}#{secret}"
+          api_sig = rand + hashlib.sha512(sig_str.encode()).hexdigest()
+          url = f"https://codeforces.com?{params}&apiSig={api_sig}"
+
+          req = urllib.request.urlopen(url)
+          data = json.loads(req.read().decode())
+          if data["status"] != "OK":
+              raise RuntimeError(data)
+
+          os.makedirs("submissions", exist_ok=True)
+          subs = [s for s in data["result"] if s.get("verdict") == "OK" and "sourceBase64" in s]
+          subs.reverse()
+
+          ext_map = {"C++": "cpp", "Python": "py", "PyPy": "py", "Java": "java", "C": "c"}
+
+          for s in subs:
+              sub_id = s["id"]
+              prob = s["problem"]
+              cid = prob.get("contestId", "gym")
+              idx = prob.get("index", "")
+              name = "".join(c if c.isalnum() or c in " -_" else "" for c in prob.get("name", "")).strip().replace(" ", "_")
+              lang = s.get("programmingLanguage", "")
+              ext = next((v for k, v in ext_map.items() if k in lang), "txt")
+              fname = f"submissions/{cid}_{idx}_{name}_{sub_id}.{ext}"
+
+              if os.path.exists(fname):
+                  continue
+
+              code = base64.b64decode(s["sourceBase64"]).decode("utf-8", errors="replace")
+              with open(fname, "w") as f:
+                  f.write(code)
+
+              dt = datetime.fromtimestamp(s["creationTimeSeconds"], tz=timezone.utc).isoformat()
+              env = os.environ.copy()
+              env["GIT_AUTHOR_DATE"] = dt
+              env["GIT_COMMITTER_DATE"] = dt
+              subprocess.run(["git", "add", fname], check=True)
+              subprocess.run(["git", "commit", "-m", f"Solved {cid}{idx} - {prob.get('name', '')}"], env=env, check=True)
+
+          subprocess.run(["git", "push"], check=True)
+          EOF
