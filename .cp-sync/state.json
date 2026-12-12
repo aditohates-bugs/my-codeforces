@@ -1,0 +1,18 @@
+{
+  "archives": {
+    "[\"codeforces\", \"https://codeforces.com\", \"havocisme\", \"all-accepted\"]": {
+      "401884233": {
+        "id": "401884233",
+        "judge": "codeforces",
+        "path": "platforms/codeforces/contests/996-codeforces-round-492-div-2-thanks-udebug/A-hit-the-lottery/401884233.cpp",
+        "rank": [
+          1797086707.0,
+          401884233,
+          "401884233"
+        ],
+        "submitted_at": "2026-12-12T14:45:07+00:00"
+      }
+    }
+  },
+  "version": 1
+}
